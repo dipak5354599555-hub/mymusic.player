@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#121212">
+    <meta name="description" content="My Music Player">
+
+    <title>My Music Player</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <!-- App -->
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">♪</span>
+                <span>MyMusic</span>
+            </div>
+
+            <nav>
+                <button class="nav-item active" data-section="home">
+                    <span>⌂</span>
+                    <span>Home</span>
+                </button>
+
+                <button class="nav-item" data-section="library">
+                    <span>♫</span>
+                    <span>Your Library</span>
+                </button>
+
+                <button class="nav-item" data-section="favorites">
+                    <span>♥</span>
+                    <span>Favorites</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>My Music Player</p>
+                <small>Play your own music</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div class="navigation-buttons">
+                    <button id="backBtn" aria-label="Go back">‹</button>
+                    <button id="forwardBtn" aria-label="Go forward">›</button>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="What do you want to play?"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="header-actions">
+
+                    <button id="installBtn" class="install-btn hidden">
+                        Install App
+                    </button>
+
+                    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">
+                        ☀
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Home Section -->
+            <section id="homeSection" class="page-section active-section">
+
+                <div class="hero">
+
+                    <div class="hero-text">
+                        <p class="small-title">YOUR PERSONAL PLAYER</p>
+
+                        <h1>Listen to your<br>favorite music.</h1>
+
+                        <p>
+                            Add your own songs and enjoy them
+                            with a beautiful music-player experience.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <button id="uploadHeroBtn" class="primary-btn">
+                                + Add Songs
+                            </button>
+
+                            <button id="shuffleHeroBtn" class="secondary-btn">
+                                ⤨ Shuffle Play
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-art">
+                        <div class="vinyl">
+                            <div class="vinyl-center"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Recently Added -->
+                <div class="section-header">
+                    <div>
+                        <h2>Recently Added</h2>
+                        <p>Your music collection</p>
+                    </div>
+
+                    <button id="viewAllBtn" class="text-btn">
+                        View all
+                    </button>
+                </div>
+
+                <div id="songGrid" class="song-grid"></div>
+
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-icon">♫</div>
+
+                    <h3>No songs yet</h3>
+
+                    <p>
+                        Add MP3, WAV, OGG or other supported
+                        audio files from your phone or computer.
+                    </p>
+
+                    <button id="uploadEmptyBtn" class="primary-btn">
+                        Choose Music
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Library Section -->
+            <section id="librarySection" class="page-section">
+
+                <div class="page-title">
+                    <h1>Your Library</h1>
+                    <p>All your added songs</p>
+                </div>
+
+                <div class="library-toolbar">
+
+                    <button id="libraryUploadBtn" class="primary-btn">
+                        + Add Songs
+                    </button>
+
+                    <button id="clearLibraryBtn" class="danger-btn">
+                        Clear Library
+                    </button>
+
+                </div>
+
+                <div id="libraryList" class="library-list"></div>
+
+            </section>
+
+
+            <!-- Favorites Section -->
+            <section id="favoritesSection" class="page-section">
+
+                <div class="page-title">
+                    <h1>Favorites</h1>
+                    <p>Your liked songs</p>
+                </div>
+
+                <div id="favoritesList" class="library-list"></div>
+
+                <div id="favoriteEmptyState" class="empty-state">
+                    <div class="empty-icon">♥</div>
+                    <h3>No favorites yet</h3>
+                    <p>
+                        Tap the heart button on a song to add it
+                        to your favorites.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Hidden File Input -->
+    <input
+        type="file"
+        id="fileInput"
+        accept="audio/*"
+        multiple
+        hidden
+    >
+
+
+    <!-- Music Player -->
+    <footer class="player">
+
+        <!-- Current Song -->
+        <div class="now-playing">
+
+            <div id="currentCover" class="current-cover">
+                <span>♫</span>
+            </div>
+
+            <div class="current-info">
+                <div id="currentTitle" class="current-title">
+                    No song selected
+                </div>
+
+                <div id="currentArtist" class="current-artist">
+                    Add music to start playing
+                </div>
+            </div>
+
+            <button
+                id="likeCurrentBtn"
+                class="heart-btn"
+                aria-label="Favorite"
+            >
+                ♡
+            </button>
+
+        </div>
+
+
+        <!-- Controls -->
+        <div class="player-center">
+
+            <div class="player-controls">
+
+                <button
+                    id="shuffleBtn"
+                    class="control-btn"
+                    aria-label="Shuffle"
+                    title="Shuffle"
+                >
+                    ⤨
+                </button>
+
+                <button
+                    id="previousBtn"
+                    class="control-btn"
+                    aria-label="Previous"
+                    title="Previous"
+                >
+                    |‹
+                </button>
+
+                <button
+                    id="playBtn"
+                    class="play-btn"
+                    aria-label="Play"
+                    title="Play"
+                >
+                    ▶
+                </button>
+
+                <button
+                    id="nextBtn"
+                    class="control-btn"
+                    aria-label="Next"
+                    title="Next"
+                >
+                    ›|
+                </button>
+
+                <button
+                    id="repeatBtn"
+                    class="control-btn"
+                    aria-label="Repeat"
+                    title="Repeat"
+                >
+                    ↻
+                </button>
+
+            </div>
+
+
+            <!-- Progress -->
+            <div class="progress-area">
+
+                <span id="currentTime">0:00</span>
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Song progress"
+                >
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Volume -->
+        <div class="player-right">
+
+            <button
+                id="muteBtn"
+                class="volume-icon"
+                aria-label="Mute"
+            >
+                🔊
+            </button>
+
+            <input
+                type="range"
+                id="volumeBar"
+                min="0"
+                max="1"
+                value="1"
+                step="0.01"
+                aria-label="Volume"
+            >
+
+        </div>
+
+    </footer>
+
+
+    <!-- Audio Element -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
